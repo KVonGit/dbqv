@@ -12,7 +12,7 @@
   <game name="Dragon Ball QV">
     <inherit name="theme_midnight" />
     <gameid>db94fbc2-d430-465d-8511-a631f3a66062</gameid>
-    <version>6.0</version>
+    <version>6.1</version>
     <firstpublished>2026</firstpublished>
     <attr name="feature_advancedscripts" type="boolean">true</attr>
     <customstatuspane type="boolean">false</customstatuspane>
@@ -20,7 +20,7 @@
     <showmenuresponses />
     <category>Comedy</category>
     <attr name="feature_asktell" type="boolean">true</attr>
-    <versioncode type="int">261226</versioncode>
+    <versioncode type="int">261227</versioncode>
     <description><![CDATA[You (Goku) and your best buddy (Vegeta) are once again on a mission to collect all the dragon balls in this short Quest Viva text adventure.<br/><br/>---<br/>This game is a non-profit, fan-based parody.<br/><br/>Please support the official releases.]]></description>
     <author>K.V.</author>
     <subtitle>An interactive parody</subtitle>
@@ -3497,13 +3497,13 @@ a {
           msg ("“You shouldn't waste valuable time looking at the hints,” says Vegeta. “I think you should enter the command {command:HINTS OFF} to disable the hints, instead. That's what a real Saiyan warrior would do!<br/><br/>“Now, if you still want a hint, you can enter {command:HINT} to open the stupid Quest Qlues menu. I won't try and stop you again.”<br/>")
         }
         else {
-          game.hints_mode = true
           msg ("Opening hints menu...")
-          game.savetranscriptbak = game.savetranscript
-          game.savetranscript = false
-          JS.backupDivOutput ()
-          hints_main.real_location = game.pov.parent
-          MovePlayer (hints_main)
+          SetTimeout (3) {
+            if (not game.hints_mode) {
+              msg ("Failed.<noscript><br/><br/>[ If playing in the terminal using qv, the hint menu system is unavailable. ]</noscript>")
+            }
+          }
+          JS.eval ("ASLEvent('EnterHintsMode','');")
         }
       }
     ]]></script>
@@ -5118,6 +5118,14 @@ a {
   <function name="DisableHyperlinks">
     game.enablehyperlinks = false
     JS.disableHyperlinks ()
+  </function>
+  <function name="EnterHintsMode" parameters="unused">
+    game.hints_mode = true
+    game.savetranscriptbak = game.savetranscript
+    game.savetranscript = false
+    JS.backupDivOutput ()
+    hints_main.real_location = game.pov.parent
+    MovePlayer (hints_main)
   </function>
   <walkthrough name="wt1">
     <steps type="simplestringlist">
