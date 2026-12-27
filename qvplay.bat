@@ -1,4 +1,4 @@
-qv play .\dbqv.aslx
+qv.exe play .\dbqv.aslx
 
 pause
 exit /b 1
