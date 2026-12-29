@@ -1,4 +1,3 @@
-<?xml version="1.0"?>
 <!--Saved by Quest Viva 6.2.0-->
 <asl version="620">
   <include ref="English.aslx" />
@@ -13,7 +12,7 @@
   <game name="Dragon Ball QV">
     <inherit name="theme_midnight" />
     <gameid>db94fbc2-d430-465d-8511-a631f3a66062</gameid>
-    <version>6.1</version>
+    <version>6.3</version>
     <firstpublished>2026</firstpublished>
     <attr name="feature_advancedscripts" type="boolean">true</attr>
     <customstatuspane type="boolean">false</customstatuspane>
@@ -21,7 +20,7 @@
     <showmenuresponses />
     <category>Comedy</category>
     <attr name="feature_asktell" type="boolean">true</attr>
-    <versioncode type="int">261227</versioncode>
+    <versioncode type="int">261229</versioncode>
     <description><![CDATA[You (Goku) and your best buddy (Vegeta) are once again on a mission to collect all the dragon balls in this short Quest Viva text adventure.<br/><br/>---<br/>This game is a non-profit, fan-based parody.<br/><br/>Please support the official releases.]]></description>
     <author>K.V.</author>
     <subtitle>An interactive parody</subtitle>
@@ -449,10 +448,10 @@ a {
         <value>Bejita</value>
       </alt>
       <anger type="int">0</anger>
+      <hit>{=VegetaThreatensYou()}</hit>
       <climb>{=VegetaThreatensYou()}</climb>
       <geton>{=VegetaThreatensYou()}</geton>
       <enterverb>{=VegetaThreatensYou()}</enterverb>
-      <hit>{=VegetaThreatensYou()}</hit>
       <kill>{=VegetaThreatensYou()}</kill>
       <kiss>{=VegetaThreatensYou()}</kiss>
       <lick>{=VegetaThreatensYou()}</lick>
@@ -2441,6 +2440,9 @@ a {
           msg ("“Just don't forget to use it just like I told you,” says Bulma.{once: “You'll need it before the game's over.”}")
         </item>
       </ask>
+      <kamehameha type="script">
+        msg ("You couldn't hurt your friend Bulma!")
+      </kamehameha>
       <object name="bulmas_thing">
         <inherit name="editor_object" />
         <inherit name="container_open" />
@@ -2515,7 +2517,7 @@ a {
             WaitForKeyPress
             Shenron.parent = NOWHERE
             robot.parent = NOWHERE
-            msg ("<br/>The Dragon Ball QV theme song plays softly in the background.<br/><br/>“I will grant you three wishes,” says the dragon.<br/><br/>“We only need two,” says Vegeta, ”I want King Kai to have all the dragon balls in his possession! Send this robot to deliver them, personally,” says Vegeta, ”and second, I want you to end this pathetic excuse for a game!!!”<br/><br/>The giant robot vanishes.<br/><br/>“Your wishes,” replies Shenron, “have been granted.”<br/><br/>With that, Shenron disappears.<br/><br/>Vegeta laughs. “Looks like we win! Game over! Ha-ha-ha-ha-ha!!!”<br/><br/><div id=\"intro-splash\"><i><center>[ ♫ Dragon Ball... Dragon Ball... Dragon Ball... Quest Viva! ♫ ]</center></i></div><br/>")
+            msg ("<br/>The Dragon Ball QV theme song plays softly in the background.<br/><br/>“I will grant you... three wishes,” says the dragon.<br/><br/>“We only need two,” says Vegeta, ”After you grant my first wish, my second wish is that King Kai is in possession of all the dragon balls, and let this dumb robot be the one that delivers them!”<br/><br/>“Your wish...” Shenron pauses for dramatic effect, “will be granted! Now... state your first wish!”<br/><br/>Vegeta flashes you a big grin, then says...<br/><br/>“THIS GAME IS OVER!”<br/><br/><div id=\"intro-splash\"><i><center>[ ♫ Dragon Ball... Dragon Ball... Dragon Ball... Quest Viva! ♫ ]</center></i></div><br/>")
             // SetPaneVisible ("panes", false)
             // SetPaneVisible ("status-bar", false)
             // JS.QuestUI.setLocation ("GAME OVER - THANKS FOR PLAYING DRAGON BALL QV!")
@@ -2982,7 +2984,10 @@ a {
     <pattern type="string"><![CDATA[^kamehameha (?<object>.*)$|^(throw|fire|launch|shoot)( (a|the))? kamehameha( wave)? at (?<object>.*)$|^use( (a|the))? kamehameha( wave)? on (?<object>.*)$]]></pattern>
     <attr name="times_used" type="int">0</attr>
     <script>
-      if (HasScript (object, "kamehameha")) {
+      if (no_food.parent = game.pov) {
+        msg ("You are too hungry!")
+      }
+      else if (HasScript (object, "kamehameha")) {
         do (object, "kamehameha")
       }
       else {
@@ -2994,8 +2999,13 @@ a {
   <command name="kamehameha_kludge_cmd">
     <pattern type="string">^kamehameha$|^(throw|fire|launch|shoot)( (a|the))? kamehameha( wave)?$|^use( (a|the))? kamehameha( wave)?$</pattern>
     <script><![CDATA[
-      msg ("You {random:fire:shoot:release:let loose with} a wild kamehameha, which connects with nothing.<br/><br/>“Try to control yourself, Kakarrot,” says Vegeta.")
-      JS.kamehamehaWave ()
+      if (no_food.parent = game.pov) {
+        msg ("You are too hungry!")
+      }
+      else {
+        msg ("You {random:fire:shoot:release:let loose with} a wild kamehameha, which connects with nothing.<br/><br/>“Try to control yourself, Kakarrot,” says Vegeta.")
+        JS.kamehamehaWave ()
+      }
     ]]></script>
   </command>
   <command name="pronouns_cmd">
@@ -4812,7 +4822,9 @@ a {
     return (false)
   ]]></function>
   <function name="Clocker">
-    IncreaseObjectCounter (game, "moves")
+    if (not game.pov.parent = time_chamber) {
+      IncreaseObjectCounter (game, "moves")
+    }
   </function>
   <function name="AwardPoints" parameters="ach"><![CDATA[
     n = DictionaryItem (game.achievement_scores, ach)
@@ -5116,10 +5128,6 @@ a {
       msg (s)
     }
   </function>
-  <function name="DisableHyperlinks">
-    game.enablehyperlinks = false
-    JS.disableHyperlinks ()
-  </function>
   <function name="EnterHintsMode" parameters="unused">
     game.hints_mode = true
     game.savetranscriptbak = game.savetranscript
@@ -5158,7 +5166,6 @@ a {
       enter lake
       n
       e
-      take red Hoi Poi Capsule
       north
       speak to bulma
       se
@@ -5166,7 +5173,6 @@ a {
       talk to hercule
       s
       give envelope to roshi
-      i
       nw
       in
       d

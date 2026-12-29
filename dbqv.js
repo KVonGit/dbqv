@@ -103,9 +103,3 @@ function hideVivaHeader (boolie=true){
     document.querySelector('.qv-header').style.display = '';
   }
 }
-
-function disableHyperlinks (){
-  document.querySelectorAll('a').forEach(el => {
-    el.className += ' disabled';
-  })
-}
