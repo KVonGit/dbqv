@@ -1,4 +1,4 @@
-<!--Saved by Quest Viva 6.2.0-->
+<!--Saved by Quest Viva 6.2.1-->
 <asl version="620">
   <include ref="English.aslx" />
   <include ref="Core.aslx" />
@@ -12,7 +12,7 @@
   <game name="Dragon Ball QV">
     <inherit name="theme_midnight" />
     <gameid>db94fbc2-d430-465d-8511-a631f3a66062</gameid>
-    <version>6.3</version>
+    <version>6.4</version>
     <firstpublished>2026</firstpublished>
     <attr name="feature_advancedscripts" type="boolean">true</attr>
     <customstatuspane type="boolean">false</customstatuspane>
@@ -248,7 +248,7 @@ a {
     <commandpane type="boolean">false</commandpane>
     <commandsinexitstrip />
     <objectlistorder>custom</objectlistorder>
-    <questversion>Quest Viva 6.2.0</questversion>
+    <questversion>Quest Viva 6.2.1</questversion>
     <aslversion type="int">620</aslversion>
     <pov type="object">player</pov>
     <start type="script">
@@ -737,6 +737,11 @@ a {
           }
         </item>
       </ask>
+      <tellto type="scriptdictionary">
+        <item key="listen">
+          do (listen, "script")
+        </item>
+      </tellto>
     </object>
     <exit alias="in" to="time_chamber">
       <inherit name="indirection" />
@@ -2353,16 +2358,20 @@ a {
     <exit alias="north" to="west_city">
       <inherit name="northdirection" />
       <attr name="grid_length" type="int">3</attr>
+      <message>{either not game.pov.currentcommandpattern=fly_cmd:You fly north, followed closely by Vegeta.}</message>
     </exit>
     <exit alias="northeast" to="pilafs_castle_ext">
       <inherit name="northeastdirection" />
+      <message>{either not game.pov.currentcommandpattern=fly_cmd:You fly northeast, followed closely by Vegeta.}</message>
     </exit>
     <exit alias="east" to="kame_house">
       <inherit name="eastdirection" />
       <attr name="grid_length" type="int">3</attr>
+      <message>{either not game.pov.currentcommandpattern=fly_cmd:You fly east, followed closely by Vegeta.}</message>
     </exit>
     <exit alias="west" to="babas_palace_ext">
       <inherit name="westdirection" />
+      <message>{either not game.pov.currentcommandpattern=fly_cmd:You fly west, followed closely by Vegeta.}</message>
     </exit>
     <object name="Puar">
       <inherit name="editor_object" />
@@ -2440,9 +2449,6 @@ a {
           msg ("“Just don't forget to use it just like I told you,” says Bulma.{once: “You'll need it before the game's over.”}")
         </item>
       </ask>
-      <kamehameha type="script">
-        msg ("You couldn't hurt your friend Bulma!")
-      </kamehameha>
       <object name="bulmas_thing">
         <inherit name="editor_object" />
         <inherit name="container_open" />
@@ -2536,6 +2542,10 @@ a {
         StopCommand
       </beforecommand>
     </object>
+    <exit alias="south" to="south_city">
+      <inherit name="southdirection" />
+      <message>{either not game.pov.currentcommandpattern=fly_cmd:You fly south, followed closely by Vegeta.}</message>
+    </exit>
   </object>
   <object name="pilafs_castle_ext">
     <inherit name="editor_room" />
@@ -2559,15 +2569,19 @@ a {
     ]]></description>
     <exit alias="northwest" to="west_city">
       <inherit name="northwestdirection" />
+      <message>{either not game.pov.currentcommandpattern=fly_cmd:You fly northwest, followed closely by Vegeta.}</message>
     </exit>
     <exit alias="east" to="satan_city">
       <inherit name="eastdirection" />
+      <message>{either not game.pov.currentcommandpattern=fly_cmd:You fly east, followed closely by Vegeta.}</message>
     </exit>
     <exit alias="southwest" to="south_city">
       <inherit name="southwestdirection" />
+      <message>{either not game.pov.currentcommandpattern=fly_cmd:You fly southwest, followed closely by Vegeta.}</message>
     </exit>
     <exit alias="southeast" to="kame_house">
       <inherit name="southeastdirection" />
+      <message>{either not game.pov.currentcommandpattern=fly_cmd:You fly southeast, followed closely by Vegeta.}</message>
     </exit>
     <object name="fake_castle">
       <inherit name="editor_object" />
@@ -2818,6 +2832,7 @@ a {
     </exit>
     <exit alias="south" to="kame_house">
       <inherit name="southdirection" />
+      <message>{either not game.pov.currentcommandpattern=fly_cmd:You fly south, followed closely by Vegeta.}</message>
     </exit>
     <object name="Hercule">
       <inherit name="editor_object" />
@@ -2889,13 +2904,16 @@ a {
     ]]></description>
     <exit alias="north" to="satan_city">
       <inherit name="northdirection" />
+      <message>{either not game.pov.currentcommandpattern=fly_cmd:You fly north, followed closely by Vegeta.}</message>
     </exit>
     <exit alias="west" to="south_city">
       <inherit name="westdirection" />
       <attr name="grid_length" type="int">3</attr>
+      <message>{either not game.pov.currentcommandpattern=fly_cmd:You fly west, followed closely by Vegeta.}</message>
     </exit>
     <exit alias="northwest" to="pilafs_castle_ext">
       <inherit name="northwestdirection" />
+      <message>{either not game.pov.currentcommandpattern=fly_cmd:You fly northwest, followed closely by Vegeta.}</message>
     </exit>
     <object name="Roshi">
       <inherit name="editor_object" />
@@ -3025,12 +3043,12 @@ a {
   <command name="fly_cmd">
     <pattern type="string"><![CDATA[ ^fly to (?<exit>.*)$|^fly (?<exit>.*)$]]></pattern>
     <unresolved>“There is no exit in that direction, you clown!” Vegeta shakes his head.</unresolved>
-    <script><![CDATA[
+    <script>
       if (TryToFly()) {
-        msg ("You take flight, followed closely by Vegeta...<br/>")
+        msg ("You take flight, followed closely by Vegeta...")
         do (go, "script", QuickParams ("exit",exit))
       }
-    ]]></script>
+    </script>
   </command>
   <command name="fly_kludge_cmd">
     <pattern>fly</pattern>
