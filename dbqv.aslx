@@ -3,6 +3,7 @@
   <include ref="English.aslx" />
   <include ref="Core.aslx" />
   <include ref="CoreModified.aslx" />
+  <template name="StatusLabel">Vegeta's Anger</template>
   <dynamictemplate name="DefaultSpeakTo">SpeakToF(object)</dynamictemplate>
   <dynamictemplate name="DefaultHit">"Taking your frustrations out on  " + GetDefiniteName(object) + " would {random:accomplish very little:be pointless}."</dynamictemplate>
   <dynamictemplate name="DefaultKill">"Taking your frustrations out on  " + GetDefiniteName(object) + " would {random:accomplish very little:be pointless}."</dynamictemplate>
@@ -12,7 +13,7 @@
   <game name="Dragon Ball QV">
     <inherit name="theme_midnight" />
     <gameid>db94fbc2-d430-465d-8511-a631f3a66062</gameid>
-    <version>6.4</version>
+    <version>6.5</version>
     <firstpublished>2026</firstpublished>
     <attr name="feature_advancedscripts" type="boolean">true</attr>
     <customstatuspane type="boolean">false</customstatuspane>
@@ -20,7 +21,7 @@
     <showmenuresponses />
     <category>Comedy</category>
     <attr name="feature_asktell" type="boolean">true</attr>
-    <versioncode type="int">261229</versioncode>
+    <versioncode type="int">261230</versioncode>
     <description><![CDATA[You (Goku) and your best buddy (Vegeta) are once again on a mission to collect all the dragon balls in this short Quest Viva text adventure.<br/><br/>---<br/>This game is a non-profit, fan-based parody.<br/><br/>Please support the official releases.]]></description>
     <author>K.V.</author>
     <subtitle>An interactive parody</subtitle>
@@ -36,7 +37,7 @@
       </item>
       <item>
         <key>vegetas_anger</key>
-        <value>Vegeta's Anger</value>
+        <value> </value>
       </item>
     </statusattributes>
     <fadepreviousoutput type="boolean">false</fadepreviousoutput>
@@ -220,7 +221,6 @@ a {
     </statusattributemaximums>
     <backgroundimage>dbqv-background-image.png</backgroundimage>
     <pinnedstatusattributes type="stringlist">
-      <value>vegetas_anger</value>
       <value>moves</value>
       <value>score</value>
     </pinnedstatusattributes>
@@ -254,7 +254,7 @@ a {
     <start type="script">
       ClearScreen
       dictionary remove (game.statusattributes, "vegetas_anger")
-      dictionary add (game.statusattributes, "vegetas_anger", "Vegeta's Anger")
+      dictionary add (game.statusattributes, "vegetas_anger", " ")
       SetUpScoringAchievements
       IntroF
       // TriggerTranscriptPrompt
@@ -510,7 +510,7 @@ a {
         }
         else {
           Vegeta.state = 0
-          JS.setVegitasAngerBarColor ("#101a30")
+          JS.setVegitasAngerBarColor ("white")
         }
         game.vegetas_anger = Vegeta.anger
       ]]></changedanger>
