@@ -1,4 +1,4 @@
-<!--Saved by Quest Viva 6.2.1-->
+<!--Saved by Quest Viva 6.2.2-->
 <asl version="620">
   <include ref="English.aslx" />
   <include ref="Core.aslx" />
@@ -13,7 +13,7 @@
   <game name="Dragon Ball QV">
     <inherit name="theme_midnight" />
     <gameid>db94fbc2-d430-465d-8511-a631f3a66062</gameid>
-    <version>6.5</version>
+    <version>6.6</version>
     <firstpublished>2026</firstpublished>
     <attr name="feature_advancedscripts" type="boolean">true</attr>
     <customstatuspane type="boolean">false</customstatuspane>
@@ -21,7 +21,7 @@
     <showmenuresponses />
     <category>Comedy</category>
     <attr name="feature_asktell" type="boolean">true</attr>
-    <versioncode type="int">261230</versioncode>
+    <versioncode type="int">261231</versioncode>
     <description><![CDATA[You (Goku) and your best buddy (Vegeta) are once again on a mission to collect all the dragon balls in this short Quest Viva text adventure.<br/><br/>---<br/>This game is a non-profit, fan-based parody.<br/><br/>Please support the official releases.]]></description>
     <author>K.V.</author>
     <subtitle>An interactive parody</subtitle>
@@ -248,7 +248,7 @@ a {
     <commandpane type="boolean">false</commandpane>
     <commandsinexitstrip />
     <objectlistorder>custom</objectlistorder>
-    <questversion>Quest Viva 6.2.1</questversion>
+    <questversion>Quest Viva 6.2.2</questversion>
     <aslversion type="int">620</aslversion>
     <pov type="object">player</pov>
     <start type="script">
